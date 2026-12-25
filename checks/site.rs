@@ -36,11 +36,13 @@ fn accessible_home_without_autoplay() {
 #[test]
 fn sitemap_and_robots_use_production_origin() {
     let url = site();
-    assert!(url.starts_with("https://") && !url.contains("localhost"));
+    assert_eq!(url, "https://bishnupriyasangeet.com");
     let robots = built("robots.txt.body");
     assert!(robots.contains(&format!("Sitemap: {url}/sitemap.xml")));
     assert!(robots.contains("Allow: /"));
     let xml = built("sitemap.xml.body");
+    assert!(xml.contains(&format!("<loc>{url}/</loc>")));
+    assert_eq!(xml.matches(&format!("<image:loc>{url}/")).count(), 2);
     assert_eq!(xml.matches("<url>").count(), 16);
     assert_eq!(xml.matches("<video:video>").count(), 15);
     assert_eq!(xml.matches(&format!("<loc>{url}/")).count(), 16);

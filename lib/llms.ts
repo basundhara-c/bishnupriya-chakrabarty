@@ -44,7 +44,7 @@ export function guide(full = false) {
             .join("\n"),
           "## Teaching",
           teaching,
-          `- [Modern High School for Girls](${school})\n- [Pilu Thumri and training notes](https://www.youtube.com/watch?v=SBEjMi1cR8o)\n- [Artist’s earlier concert archive](https://bishnupriyasangeet.com/)`,
+          `- [Modern High School for Girls](${school})\n- [Pilu Thumri and training notes](https://www.youtube.com/watch?v=SBEjMi1cR8o)`,
         ]
       : [
           "## Optional",

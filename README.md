@@ -17,7 +17,7 @@ Run `bun run test` for Biome, rustfmt, the production build, and the compiled Ru
 
 Import the repository with the Next.js preset, the project root, and production branch `main`. The Bun lockfile selects the package manager. The build command is `bun run build`. No API keys or Rust installation are needed for deployment.
 
-Canonical and social links use `SITE_URL` when supplied, then the project's `VERCEL_PROJECT_PRODUCTION_URL`. The local build defaults to https://bishnupriya-chakrabarty.vercel.app. Set `SITE_URL` to an absolute HTTPS origin and rebuild when switching to a custom domain.
+The production domain is set in [lib/seo.ts](lib/seo.ts). Every build uses https://bishnupriyasangeet.com for the sitemap, robots.txt, canonical links, social cards, structured data and text guides.
 
 Google Analytics 4 loads across the site from [app/layout.tsx](app/layout.tsx). The public measurement ID is in the layout. Vercel's built-in `VERCEL_ENV` limits tracking to production, so local and preview builds skip it. No custom analytics variable or Tag Manager container is needed.
 

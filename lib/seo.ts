@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { channel, embed, name, poster, type Recording } from "./music";
 
-export const origin = new URL(
-  process.env.SITE_URL ||
-    `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || "bishnupriya-chakrabarty.vercel.app"}`,
-).origin;
+export const origin = "https://bishnupriyasangeet.com";
 export const urlFor = (t: Recording) => `${origin}/recordings/${t.slug}`;
 export const description =
   "Listen to Bishnupriya Chakrabarty, a Hindustani classical vocalist and teacher in Kolkata. Explore her khayal, thumri, dadra and bhajan recordings.";
@@ -17,7 +14,7 @@ export const artist = {
   image: `${origin}/bishnupriya.webp`,
   jobTitle: "Hindustani classical vocalist and teacher",
   homeLocation: { "@type": "City", name: "Kolkata" },
-  sameAs: [channel, "https://bishnupriyasangeet.com/"],
+  sameAs: [channel],
   knowsAbout: ["Khayal", "Thumri", "Dadra", "Bhajan", "Chaiti"],
 };
 export function metadataFor(t?: Recording): Metadata {

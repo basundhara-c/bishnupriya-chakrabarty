@@ -362,9 +362,9 @@ export default function Portfolio() {
               More venues in India <ChevronDown size={17} />
             </summary>
             <p className="prose">
-              Bishnupriya’s <a href="https://bishnupriyasangeet.com/">concert archive</a> also lists
-              the India Habitat Centre in Delhi, the Gulab Bari Festival in Varanasi, Ranjini Fine
-              Arts in Bengaluru, Saptak in Ahmedabad and Vishnupada Mandir in Gaya.
+              Bishnupriya has also performed at the India Habitat Centre in Delhi, the Gulab Bari
+              Festival in Varanasi, Ranjini Fine Arts in Bengaluru, Saptak in Ahmedabad and
+              Vishnupada Mandir in Gaya.
             </p>
           </details>
         </section>
