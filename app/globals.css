@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/dm-sans";
+@theme inline {
+  --color-primary: #833328;
+  --color-primary-foreground: #fffaf0;
+  --color-ring: #b75e33;
+}
+body {
+  background: #fffaf0;
+  color: #482920;
+  font-family: "DM Sans Variable", sans-serif;
+}
+h1 {
+  font-family: "Cormorant Garamond Variable", serif;
+}
