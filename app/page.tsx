@@ -1,20 +1,18 @@
-import { Button } from "@/components/ui/button";
+import Portfolio from "@/components/portfolio";
+import { tracks } from "@/lib/music";
+import { artist, metadataFor, urlFor } from "@/lib/seo";
+export const metadata = metadataFor();
 export default function Home() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: artist,
+    hasPart: tracks.map((t) => ({ "@type": "WebPage", name: t.title, url: urlFor(t) })),
+  };
   return (
-    <main className="min-h-svh flex flex-col items-center justify-center text-center gap-7 p-5">
-      <p className="text-xs uppercase tracking-widest">Hindustani Classical Vocalist · Kolkata</p>
-      <h1 className="text-[clamp(3rem,9vw,8rem)] leading-[0.86]">
-        Bishnupriya
-        <br />
-        Chakrabarty
-      </h1>
-      <Button
-        size="lg"
-        render={<a href="https://www.youtube.com/watch?v=M9PBmycDP5c" />}
-        nativeButton={false}
-      >
-        Listen to Raag Bageshree
-      </Button>
-    </main>
+    <>
+      <script type="application/ld+json">{JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
+      <Portfolio />
+    </>
   );
 }

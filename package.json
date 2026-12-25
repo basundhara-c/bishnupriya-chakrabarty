@@ -7,8 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome check .",
-    "format": "biome check --write .",
+    "lint": "biome check . && rustfmt --check checks/site.rs",
+    "format": "biome check --write . && rustfmt checks/site.rs",
     "test:rust": "mkdir -p .next && rustc --edition=2021 --test checks/site.rs -o .next/site-tests && .next/site-tests",
     "test": "bun run lint && bun run build && bun run test:rust"
   },
