@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { origin } from "@/lib/seo";
 import "./globals.css";
+
+const measurementId = "G-DKVH1K5VT8";
+
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   icons: {
@@ -16,7 +20,22 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        {children}
+        {process.env.VERCEL_ENV === "production" && (
+          <>
+            <Script id="google-analytics">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${measurementId}');
+              `}
+            </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`} />
+          </>
+        )}
+      </body>
     </html>
   );
 }

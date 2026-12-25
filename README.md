@@ -19,6 +19,8 @@ Import the repository with the Next.js preset, the project root, and production 
 
 Canonical and social links use `SITE_URL` when supplied, then the project's `VERCEL_PROJECT_PRODUCTION_URL`. The local build defaults to https://bishnupriya-chakrabarty.vercel.app. Set `SITE_URL` to an absolute HTTPS origin and rebuild when switching to a custom domain.
 
+Google Analytics 4 loads across the site from [app/layout.tsx](app/layout.tsx). The public measurement ID is in the layout. Vercel's built-in `VERCEL_ENV` limits tracking to production, so local and preview builds skip it. No custom analytics variable or Tag Manager container is needed.
+
 ## Content and sharing
 
 - Edit biography, repertoire, dates, and concert sources in [lib/music.ts](lib/music.ts). Match the YouTube ID to a licensed WebP preview in `public/recordings`. Update the expected archive size in [checks/site.rs](checks/site.rs) after adding a track.
